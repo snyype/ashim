@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ashim Pokharel — Design</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: playful, hand-made, honest — the designer's own sketchbook, flipped open for you.
+   IDEA: every section is a page of a spiral sketchbook; even Photoshop and Lightroom are drawn in pencil.
+   PICTURE: a pencil-drawn Ps/Lr window whose canvas holds an ink + watercolour Bhaktapur sketch with real layers and sliders.
+   COLOUR and TYPE: dot-grid paper, graphite ink, ballpoint blue, one highlighter yellow, red pencil for notes; Caveat + Kalam.
+   LAYOUT: spiral-bound hero with the drawn workspace, taped polaroid about page, pinned work pages, ruled services, lined contact. */
+:root{color-scheme:light dark;
+ --paper:light-dark(#fdfcf7,#1d1f22);--ink:light-dark(#26262b,#ecebe4);--soft:light-dark(#66645f,#aaa9a2);
+ --dot:light-dark(#d9dde4,#33373c);--blue:light-dark(#2346c8,#8fa8ff);--red:light-dark(#d4382c,#ff8378);
+ --mark:light-dark(#ffe45c,#ffe45c66);--card:light-dark(#ffffff,#25282c);--rule:light-dark(#c9d8ee,#36404c);
+ --tape:light-dark(#f3e6b4cc,#c9b56f88);--wob:16px 5px 14px 7px/7px 14px 5px 16px}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper) radial-gradient(var(--dot) 1.2px,transparent 1.4px) 0 0/24px 24px;color:var(--ink);font:18px/1.6 Kalam,"Comic Sans MS",cursive;font-weight:300;overflow-x:clip}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+h1,h2,h3{font-family:Caveat,cursive;font-weight:700;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(44px,7vw,84px)}h2{font-size:clamp(40px,5.4vw,60px)}h3{font-size:28px}
+a{color:var(--blue)}
+b,strong{font-weight:700}
+mark{background:linear-gradient(100deg,transparent 2%,var(--mark) 4% 94%,transparent 97%) 0 60%/100% 62% no-repeat;color:inherit;padding:0 .1em}
+.band{padding:clamp(44px,6vw,96px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{color:var(--soft);max-width:60ch;margin:14px 0 0}
+.note{font-family:Caveat,cursive;font-size:24px;color:var(--red);line-height:1.1;margin:0 0 6px}
+button,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px dashed var(--blue);outline-offset:3px}
+svg.fx{position:absolute;width:0;height:0}
+
+/* sketched box: wobbly pencil border drawn on a pseudo element so text stays crisp */
+.sk{position:relative;border-radius:var(--wob)}
+.sk::after{content:"";position:absolute;inset:0;border:2px solid var(--ink);border-radius:var(--wob);filter:url(#rough);pointer-events:none}
+.draw{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s ease .2s}
+.in .draw{stroke-dashoffset:0}
+
+/* nav */
+nav{position:sticky;top:0;z-index:20;background:var(--paper);display:flex;flex-wrap:wrap;gap:4px 24px;align-items:center;padding:6px max(5vw,16px);border-bottom:2px dashed var(--soft)}
+nav .logo{font-family:Caveat,cursive;font-weight:700;font-size:30px;text-decoration:none;color:var(--ink);margin-right:auto;display:flex;align-items:center;gap:8px}
+nav a.l{text-decoration:none;color:var(--ink);padding:10px 2px}
+nav a.l:hover{background:linear-gradient(var(--mark),var(--mark)) 0 70%/100% 40% no-repeat}
+
+/* hero */
+.hero{position:relative;padding-top:clamp(56px,6vw,90px)}
+.rings{position:absolute;top:0;left:0;right:0;height:34px;background:radial-gradient(circle at 50% 60%,transparent 7px,var(--ink) 7.5px 9px,transparent 9.5px) 0 0/38px 34px repeat-x,linear-gradient(var(--card),var(--card)) 0 0/100% 12px no-repeat;opacity:.85}
+.hh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:34px}
+.hh .lede{font-size:19px}
+.hh .scribble{display:flex;align-items:flex-end;gap:6px}
+.hh .scribble svg{width:110px;height:80px;flex:none;color:var(--red)}
+
+/* drawn app window */
+.app{background:var(--card);font:16px/1.3 Kalam,cursive;user-select:none;box-shadow:6px 8px 0 color-mix(in srgb,var(--ink) 12%,transparent)}
+.bar{display:flex;align-items:center;gap:6px 10px;padding:10px 14px;border-bottom:2px solid var(--ink);flex-wrap:wrap}
+.dots{display:flex;gap:7px;margin-right:6px}.dots i{width:13px;height:13px;border-radius:50%;border:2px solid var(--ink)}
+.dots i:first-child{background:var(--red)}
+.modes{display:flex;gap:8px;margin-right:8px}
+.mode{background:none;border:0;padding:6px 12px;cursor:pointer;display:flex;gap:8px;align-items:center;min-height:40px;font-size:17px}
+.mode b{display:inline-grid;place-items:center;width:28px;height:26px;font:700 15px Caveat,cursive;border:2px solid currentColor;border-radius:6px 3px 7px 4px}
+.mode[data-m=ps] b{color:var(--blue)}.mode[data-m=lr] b{color:#2a8fb8}
+.mode.on{background:linear-gradient(var(--mark),var(--mark)) 0 75%/100% 45% no-repeat;font-weight:700}
+.menu{display:flex;gap:16px;color:var(--soft);white-space:nowrap;overflow:hidden}
+.opts{padding:6px 14px;display:flex;gap:20px;color:var(--soft);white-space:nowrap;overflow:hidden;border-bottom:1.5px dashed var(--soft)}
+.opts b{color:var(--ink)}
+.ws{display:grid;grid-template-columns:56px minmax(0,1fr) 280px;min-height:540px}
+.tools{border-right:2px solid var(--ink);padding:8px 6px;display:flex;flex-direction:column;gap:4px;align-items:center}
+.tool{width:42px;height:42px;border:0;border-radius:12px 5px 10px 6px;background:none;display:grid;place-items:center;cursor:pointer;color:var(--ink)}
+.tool:hover{background:color-mix(in srgb,var(--mark) 50%,transparent)}
+.tool.on{background:#ffe45c;color:#26262b}
+.tool svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;filter:url(#rough)}
+.stage{display:flex;flex-direction:column}
+.tabs{padding:8px 14px;border-bottom:1.5px dashed var(--soft);color:var(--soft);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.canvas{flex:1;display:grid;place-items:center;padding:clamp(16px,3vw,34px);background:repeating-linear-gradient(45deg,transparent 0 10px,color-mix(in srgb,var(--ink) 5%,transparent) 10px 11px)}
+.art{width:min(100%,420px);aspect-ratio:4/5;position:relative;transform:rotate(-1deg);box-shadow:4px 6px 0 color-mix(in srgb,var(--ink) 18%,transparent);transition:transform .3s}
+.art svg{display:block;width:100%;height:100%;transition:filter .15s}
+.art .sel{position:absolute;inset:-6px;border:1.5px dashed var(--blue);pointer-events:none}
+.art .sel::before,.art .sel::after{content:"";position:absolute;width:8px;height:8px;border:1.5px solid var(--blue);background:var(--card);top:-5px;left:-5px}
+.art .sel::after{top:auto;left:auto;right:-5px;bottom:-5px}
+#gTitle{cursor:grab}#gTitle.drag{cursor:grabbing}
+.status{display:flex;gap:18px;padding:7px 14px;border-top:1.5px dashed var(--soft);color:var(--soft);white-space:nowrap;overflow:hidden;font-size:15px}
+.side{border-left:2px solid var(--ink);display:flex;flex-direction:column}
+.ph{padding:8px 14px;border-bottom:1.5px dashed var(--soft);display:flex;justify-content:space-between;align-items:baseline;font-family:Caveat,cursive;font-size:24px;font-weight:700}
+.ph small{font:300 14px Kalam,cursive;color:var(--soft)}
+.hist{height:96px;margin:10px 14px}
+.hist svg{width:100%;height:100%;display:block}
+.layers{list-style:none;margin:0;padding:0}
+.layer{display:grid;grid-template-columns:36px 46px minmax(0,1fr);align-items:center;gap:8px;padding:5px 12px 5px 6px;border-bottom:1px dashed var(--dot);cursor:pointer}
+.layer:hover{background:color-mix(in srgb,var(--mark) 25%,transparent)}
+.layer.on{background:color-mix(in srgb,var(--mark) 55%,transparent)}
+.eye{width:36px;height:36px;border:0;background:none;cursor:pointer;display:grid;place-items:center}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.eye svg .x{display:none}.layer.off .eye svg .x{display:inline}
+.layer.off .eye,.layer.off .nm{opacity:.4}
+.thumb{width:46px;height:34px;border:1.5px solid var(--ink);border-radius:3px;background:#fbf7ec}
+.nm{line-height:1.15}.nm small{display:block;color:var(--soft);font-size:14px}
+.dev{padding:6px 14px 16px;display:none}
+.sl{display:grid;grid-template-columns:92px minmax(0,1fr) 42px;align-items:center;gap:8px;margin:6px 0}
+.sl output{text-align:right;font-variant-numeric:tabular-nums}
+.sl input{-webkit-appearance:none;appearance:none;width:100%;height:30px;background:linear-gradient(var(--ink),var(--ink)) center/100% 2px no-repeat;cursor:pointer}
+.sl input::-webkit-slider-thumb{-webkit-appearance:none;width:18px;height:18px;border-radius:50%;background:#ffe45c;border:2px solid #26262b}
+.sl input::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#ffe45c;border:2px solid #26262b}
+.presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.presets button{background:none;border:1.5px solid var(--ink);border-radius:14px 6px 12px 5px;padding:6px 12px;cursor:pointer;min-height:40px;font-size:16px}
+.presets button:hover{background:#ffe45c;color:#26262b}
+.app.lr .layers-wrap,.app.lr .tools,.app.lr .ps-only{display:none}.app.lr .dev{display:block}
+.app.lr .ws{grid-template-columns:minmax(0,1fr) 280px}.app:not(.lr) .lr-only{display:none}
+
+/* about */
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,96px);align-items:center}
+.pcard{perspective:1000px;max-width:400px;width:100%;margin:0 auto;position:relative}
+.pol{background:#fffefa;padding:16px 16px 70px;transform:rotate(-3deg);transition:transform .35s ease,box-shadow .35s;box-shadow:3px 6px 14px #0002,0 1px 0 #0001;position:relative}
+.pol::before,.pol::after{content:"";position:absolute;width:110px;height:32px;background:var(--tape);top:-12px;left:-28px;transform:rotate(-32deg);box-shadow:0 1px 2px #0001}
+.pol::after{left:auto;right:-28px;transform:rotate(30deg)}
+.shot{aspect-ratio:4/5;overflow:hidden;position:relative;background:#ddd}
+.shot img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1) contrast(1.25) brightness(1.05);transition:filter .5s,transform .6s}
+.shot::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(-45deg,#0000 0 3px,#0000000d 3px 4px);transition:opacity .5s;pointer-events:none}
+.pol .sig{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:700 32px Caveat,cursive;color:#26262b}
+.sticky{position:absolute;right:-8px;bottom:84px;width:min(76%,260px);background:#ffe45c;color:#26262b;padding:16px 18px 18px;font-size:16px;line-height:1.4;box-shadow:2px 5px 10px #0003;transform:rotate(4deg) translateY(30px);opacity:0;transition:.4s;pointer-events:none;z-index:2}
+.sticky b{font:700 24px Caveat,cursive;display:block}
+.pcard:hover .pol,.pcard:focus-within .pol,.pcard:focus .pol{transform:rotate(0) translateY(-6px);box-shadow:6px 14px 30px #0003}
+.pcard:hover img,.pcard:focus img{filter:none;transform:scale(1.04)}
+.pcard:hover .shot::after,.pcard:focus .shot::after{opacity:0}
+.pcard:hover .sticky,.pcard:focus .sticky{opacity:1;transform:rotate(4deg)}
+.hover-hint{font:500 22px Caveat,cursive;color:var(--soft);text-align:center;margin:20px 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:28px}
+.facts div b{display:block;font:700 44px/1 Caveat,cursive;color:var(--blue)}
+.facts div span{color:var(--soft);font-size:16px}
+
+/* work */
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;justify-content:space-between;align-items:end}
+.filters{display:flex;flex-wrap:wrap;gap:10px}
+.filters button{background:var(--card);border:0;padding:8px 16px;cursor:pointer;min-height:44px;font-size:17px;box-shadow:2px 3px 0 color-mix(in srgb,var(--ink) 15%,transparent)}
+.filters button.on{background:#ffe45c;color:#26262b;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:44px 34px;margin-top:44px}
+.page{background:var(--card);padding:14px 14px 20px;position:relative;transition:transform .35s,box-shadow .35s;box-shadow:2px 4px 10px #0000001f}
+.page:nth-child(3n+1){transform:rotate(-1.4deg)}.page:nth-child(3n+2){transform:rotate(1deg)}.page:nth-child(3n){transform:rotate(-.5deg)}
+.page::before{content:"";position:absolute;top:-14px;left:50%;width:96px;height:28px;margin-left:-48px;background:var(--tape);transform:rotate(-3deg)}
+.page:hover{transform:rotate(0) translateY(-8px);box-shadow:4px 14px 26px #00000029}
+.page svg{display:block;width:100%;aspect-ratio:4/3}
+.page .info{padding:14px 4px 0}
+.page small{color:var(--red);font:700 20px Caveat,cursive}
+.page h3{margin-top:2px}
+.page p{margin:6px 0 0;color:var(--soft);font-size:16px}
+.page.hide{display:none}
+
+/* services */
+.ruled{background:var(--card) repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);padding:36px clamp(20px,4vw,56px) 40px clamp(56px,7vw,96px);margin-top:36px;position:relative;box-shadow:2px 4px 12px #0000001a}
+.ruled::before{content:"";position:absolute;top:0;bottom:0;left:clamp(40px,5vw,72px);width:2px;background:color-mix(in srgb,var(--red) 60%,transparent)}
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 40px}
+.svc div{padding:8px 0 18px}
+.svc svg{width:54px;height:54px;color:var(--blue)}
+.svc h3{margin:6px 0 4px}
+.svc p{margin:0;color:var(--soft);font-size:16px;line-height:36px}
+.stick{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
+.stick span{background:var(--card);border:2px solid var(--ink);border-radius:30px 10px 26px 12px;padding:6px 16px;display:flex;align-items:center;gap:10px;font-size:17px}
+.stick span:nth-child(odd){transform:rotate(-2deg)}.stick span:nth-child(even){transform:rotate(1.5deg)}
+.stick b{font:700 18px Caveat,cursive;color:var(--blue)}
+
+/* contact */
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
+form{display:grid;gap:18px;background:var(--card) repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);padding:30px clamp(18px,3vw,36px);box-shadow:2px 4px 12px #0000001a;transform:rotate(.6deg)}
+label{display:grid;gap:2px;font:700 22px Caveat,cursive}
+input,textarea{background:transparent;border:0;border-bottom:2px solid var(--ink);padding:8px 2px;font:400 18px Kalam,cursive;min-height:44px;border-radius:0}
+textarea{min-height:110px;resize:vertical}
+.send{justify-self:start;background:#ffe45c;color:#26262b;border:2px solid #26262b;border-radius:22px 8px 18px 10px;padding:10px 26px;font:700 24px Caveat,cursive;cursor:pointer;min-height:48px;box-shadow:3px 4px 0 #26262b;transition:transform .15s,box-shadow .15s}
+.send:hover{transform:translate(1px,2px);box-shadow:1px 2px 0 #26262b}
+.msg{color:var(--blue);min-height:1.4em;margin:0}
+footer{padding:34px max(5vw,16px) 46px;display:flex;flex-wrap:wrap;gap:10px 30px;justify-content:space-between;align-items:center;border-top:2px dashed var(--soft);color:var(--soft)}
+footer .bye{font:700 34px Caveat,cursive;color:var(--ink)}
+
+@media(max-width:900px){.hh,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.ws,.app.lr .ws{grid-template-columns:minmax(0,1fr)}.tools{flex-direction:row;flex-wrap:wrap;justify-content:center;border-right:0;border-bottom:2px solid var(--ink)}.side{border-left:0;border-top:2px solid var(--ink)}.menu{display:none}}
+@media(max-width:600px){body{font-size:17px}.ws{min-height:0}.opts span:nth-child(n+3),.status span:nth-child(n+3){display:none}.sticky{right:4px}.hh .scribble svg{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.draw{stroke-dashoffset:0}}
+</style>
+</head>
+<body>
+<svg class="fx" aria-hidden="true">
+ <filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="3"/></filter>
+ <filter id="wc" x="-20%" y="-20%" width="140%" height="140%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="3" seed="9"/><feDisplacementMap in="SourceGraphic" scale="16"/><feGaussianBlur stdDeviation="1"/></filter>
+ <pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(40)"><line x1="0" y1="0" x2="0" y2="6" stroke="#26262b" stroke-width="1.1" opacity=".55"/></pattern>
+</svg>
+
+<nav>
+ <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter:url(#rough)"><path d="M4 26 22 8l4 4L8 30H4Z M19 11l4 4"/></svg>Ashim Pokharel</a>
+ <a class="l" href="#about">About</a><a class="l" href="#work">Work</a><a class="l" href="#services">Services</a><a class="l" href="#contact">Say hi</a>
+</nav>
+
+<header class="band hero" id="top">
+ <div class="rings" aria-hidden="true"></div>
+ <div class="wrap">
+  <div class="hh">
+   <div>
+    <p class="note">sketchbook no. 7 — Kathmandu</p>
+    <h1>I sketch it on paper, <mark>then</mark> I finish it in Photoshop.</h1>
+   </div>
+   <div>
+    <p class="lede">I'm Ashim Pokharel, a graphic designer working on brand identities, posters and photo retouching. Every project starts as pencil on paper.</p>
+    <div class="scribble"><svg viewBox="0 0 110 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="draw" pathLength="1" d="M8 10c30-6 70 4 80 36 3 10 2 18-2 26"/><path class="draw" pathLength="1" d="M74 62l12 12 10-15"/></svg><span class="note">open the file and try it</span></div>
+   </div>
+  </div>
+
+  <div class="app sk" id="app">
+   <div class="bar">
+    <div class="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+    <div class="modes" role="tablist" aria-label="Workspace">
+     <button class="mode on" data-m="ps" role="tab" aria-selected="true"><b>Ps</b>Photoshop</button>
+     <button class="mode" data-m="lr" role="tab" aria-selected="false"><b>Lr</b>Lightroom</button>
+    </div>
+    <div class="menu ps-only"><span>File</span><span>Edit</span><span>Image</span><span>Layer</span><span>Type</span><span>Select</span><span>Filter</span><span>View</span></div>
+    <div class="menu lr-only"><span>Library</span><span>Develop</span><span>Map</span><span>Print</span></div>
+    <label class="open" title="Open your own photo">Open photo…<input type="file" accept="image/*" id="file" hidden></label>
+   </div>
+   <div class="opts">
+    <span class="ps-only">Tool: <b id="toolName">Move</b></span>
+    <span class="ps-only" id="toolHint">drag the title on the page</span>
+    <span class="lr-only">Module: <b>Develop</b></span>
+    <span class="lr-only">Profile: <b>Watercolour scan</b></span>
+    <span>Auto-select: layer</span>
+   </div>
+   <div class="ws">
+    <div class="tools" id="tools"></div>
+    <div class="stage">
+     <div class="tabs" id="tabName">bhaktapur_sketch.psd @ 66.7% (Title, RGB/8)</div>
+     <div class="canvas">
+      <div class="art" id="artBox"><div class="sel ps-only"></div>
+       <svg id="art" viewBox="0 0 400 500" role="img" aria-label="Ink and watercolour sketch of the five-tiered Nyatapola temple in Bhaktapur">
+        <defs><radialGradient id="vg" cx=".5" cy=".5" r=".75"><stop offset=".45" stop-color="#000" stop-opacity="0"/><stop id="vgStop" offset="1" stop-color="#000" stop-opacity="1"/></radialGradient></defs>
+        <g id="sketch">
+        <g id="gPaper"><rect width="400" height="500" fill="#fbf7ec"/><g fill="#d9cfb6"></g></g>
+        <g id="gWash" filter="url(#wc)" opacity=".75">
+         <rect x="20" y="20" width="360" height="250" fill="#a9c6e8" opacity=".7"/>
+         <circle cx="300" cy="96" r="44" fill="#ffd257"/>
+         <path d="M20 380 90 330 160 360 250 320 330 350 380 335V430H20Z" fill="#9cc59a"/>
+         <path d="M150 380h100l-8-150h-84Z" fill="#d76a4f"/>
+         <path d="M120 440h160v-50H120Z" fill="#c6a78a"/>
+        </g>
+        <g id="gPencil" fill="none" stroke="#7a7a7a" stroke-width=".7" opacity=".7" filter="url(#rough)"></g>
+        <g id="gInk" fill="none" stroke="#26262b" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"></g>
+        </g>
+        <image id="gPhoto" x="0" y="0" width="400" height="500" preserveAspectRatio="xMidYMid slice"/>
+        <rect id="vig" width="400" height="500" fill="url(#vg)" opacity="0" pointer-events="none"/>
+        <g id="tWrap"><g id="gTitle"><text x="200" y="478" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="44" fill="#26262b">Bhaktapur, Saturday</text><text x="300" y="164" font-family="Caveat,cursive" font-size="20" fill="#d4382c" transform="rotate(6 300 164)">Nyatapola ✎</text></g></g>
+       </svg>
+      </div>
+     </div>
+     <div class="status"><span id="zoom">66.67%</span><span>A4 scan · 300 ppi</span><span>Pencil + ink + watercolour</span></div>
+    </div>
+    <div class="side">
+     <div class="ph"><span>Histogram</span><small id="histNote">RGB</small></div>
+     <div class="hist"><svg id="hist" preserveAspectRatio="none" aria-hidden="true"></svg></div>
+     <div class="layers-wrap">
+      <div class="ph"><span>Layers</span><small>Normal · 100%</small></div>
+      <ul class="layers" id="layers"></ul>
+     </div>
+     <div class="dev">
+      <div class="ph" style="margin:0 -14px 6px"><span>Basic</span><small>Develop</small></div>
+      <div id="sliders"></div>
+      <div class="presets" id="presets"></div>
+     </div>
+    </div>
+   </div>
+  </div>
+ </div>
+</header>
+
+<section class="band" id="about">
+ <div class="wrap about">
+  <div>
+   <div class="pcard" tabindex="0" aria-label="Photo of Ashim Pokharel; hover or focus for a note">
+    <div class="pol">
+     <div class="shot"><img src="ashim.jpg" alt="Ashim Pokharel in sunglasses and a black headband" width="640" height="800" style="object-position:50% 20%"></div>
+     <span class="sig">that's me — Ashim</span>
+    </div>
+    <div class="sticky"><b>Hi, I'm Ashim!</b>Graphic designer and retoucher in Kathmandu. Powered by milk tea, 2B pencils and Ctrl + Z.</div>
+   </div>
+   <p class="hover-hint">(hover the photo for colour ↑)</p>
+  </div>
+  <div>
+   <p class="note">a little about me</p>
+   <h2>Every logo I've made started as a messy page like this one.</h2>
+   <p class="lede">I fill a sketchbook every couple of months: temple roofs, shop signs and the lettering on Kathmandu buses. Those pages turn into brand identities, posters and packaging. Then I finish them in Photoshop, Illustrator and Lightroom.</p>
+   <p class="lede">I like small studios and brave clients. If you can tell me who your brand is for, I'll come back with twenty thumbnails before I open a single app.</p>
+   <div class="facts"><div><b>7 yrs</b><span>designing</span></div><div><b>120+</b><span>projects shipped</span></div><div><b>38</b><span>sketchbooks filled</span></div></div>
+  </div>
+ </div>
+</section>
+
+<section class="band" id="work">
+ <div class="wrap">
+  <div class="top">
+   <div><p class="note">pages from the book</p><h2>Selected work</h2></div>
+   <div class="filters" id="filters"></div>
+  </div>
+  <div class="grid" id="grid"></div>
+ </div>
+</section>
+
+<section class="band" id="services">
+ <div class="wrap">
+  <p class="note">things I can help with</p>
+  <h2>From thumbnail sketch to final file</h2>
+  <div class="ruled"><div class="svc" id="svc"></div></div>
+  <div class="stick" id="stick"></div>
+ </div>
+</section>
+
+<section class="band" id="contact">
+ <div class="wrap cgrid">
+  <div>
+   <p class="note">got a project?</p>
+   <h2>Let's fill a fresh page together.</h2>
+   <p class="lede">Taking new brand, poster and retouching work from January 2027. Email <a href="mailto:ashimpo92@gmail.com">ashimpo92@gmail.com</a> or leave a note here.</p>
+   <svg viewBox="0 0 220 150" width="220" height="150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:24px;color:var(--ink);max-width:100%" aria-hidden="true"><g filter="url(#rough)"><path class="draw" pathLength="1" d="M20 40h160v100H20Z"/><path class="draw" pathLength="1" d="M20 40l80 60 80-60"/><path class="draw" pathLength="1" d="M190 30c10-8 18-6 22 2"/><path class="draw" pathLength="1" d="M196 50c8 0 14 4 16 10"/></g></svg>
+  </div>
+  <form id="form" novalidate>
+   <label>Your name<input id="fName" autocomplete="name" required></label>
+   <label>Email<input id="fMail" type="email" autocomplete="email" required></label>
+   <label>What are we making?<textarea id="fMsg" required placeholder="A logo for my momo café in Kirtipur…"></textarea></label>
+   <button class="send">Send note →</button>
+   <p class="msg" id="msg" role="status"></p>
+  </form>
+ </div>
+</section>
+<footer><span class="bye">thanks for flipping through ✎</span><span>© 2026 Ashim Pokharel · bio and projects are sample content</span><a href="#top">back to page one ↑</a></footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+
+/* ---- poster drawing ---- */
+let dots='';for(let i=0;i<60;i++){dots+=`<circle cx="${(i*67)%400}" cy="${(i*131)%500}" r=".8"/>`}
+$('#gPaper g').innerHTML=dots;
+const cx=200,tiers=[[96,372],[80,330],[66,292],[52,258],[40,228]];
+let ink='',pen='';
+for(let i=0;i<5;i++){const w=220-i*28,y=440-i*13;ink+=`<path d="M${cx-w/2} ${y}h${w}v13h${-w}Z"/>`}
+tiers.forEach(([w,y],i)=>{const h=i?30:40;
+ ink+=`<path d="M${cx-w/2+10} ${y-h+20}v${h-4} M${cx+w/2-10} ${y-h+20}v${h-4}"/>`;
+ for(let k=-1;k<=1;k++)ink+=`<path d="M${cx+k*12-3} ${y-h+24}v${h-14}h6v${-(h-14)}" stroke-width="1.2"/>`;
+ ink+=`<path d="M${cx-w/2-16} ${y-h+18}Q${cx-w/4} ${y-h-2} ${cx} ${y-h-14}Q${cx+w/4} ${y-h-2} ${cx+w/2+16} ${y-h+18}L${cx+w/2+6} ${y-h+24}H${cx-w/2-6}Z" fill="url(#hatch)"/>`;
+ pen+=`<path d="M${cx-w/2-30} ${y-h+18}H${cx+w/2+30}"/>`;});
+ink+=`<path d="M${cx} 196v-20 M${cx-6} 184h12"/><circle cx="${cx}" cy="172" r="4"/>`;
+ink+=`<path d="M30 360c40-20 70-26 110-12 M260 340c40-12 70-8 110 6" stroke-width="1.3"/>`;
+ink+=`<path d="M20 150Q120 190 200 170T380 130" stroke-width="1"/>`;
+const fc=['#2346c8','#fff','#d4382c','#3f9a54','#ffd257'];
+for(let i=0;i<14;i++){const x=34+i*25,y=154+Math.sin(i/13*Math.PI)*30-i*1.6;ink+=`<path d="M${x} ${y.toFixed(1)}l2 13h10l-2-13" stroke-width="1.2" fill="${fc[i%5]}" fill-opacity=".8"/>`}
+ink+=`<circle cx="300" cy="96" r="30" stroke-width="1.4"/>`;
+for(let i=0;i<12;i++){const a=i*Math.PI/6;ink+=`<path d="M${(300+Math.cos(a)*38).toFixed(1)} ${(96+Math.sin(a)*38).toFixed(1)}L${(300+Math.cos(a)*50).toFixed(1)} ${(96+Math.sin(a)*50).toFixed(1)}" stroke-width="1.3"/>`}
+pen+=`<path d="M${cx} 150V460 M40 470 200 170 360 470"/><circle cx="300" cy="96" r="44"/><path d="M110 455h180"/>`;
+$('#gInk').innerHTML=ink;$('#gPencil').innerHTML=pen;
+
+/* ---- layers ---- */
+const L=[['gTitle','Title','handwritten type'],['gInk','Ink lines','0.3 fineliner'],['gPencil','Pencil sketch','construction, 2B'],['gWash','Watercolour wash','scanned, multiply'],['gPaper','Paper','cold-press texture']];
+const eye='<svg viewBox="0 0 24 24"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="x" d="M4 4l16 16"/></svg>';
+const vb=id=>id==='gTitle'?'0 430 400 70':'0 0 400 500';
+$('#layers').innerHTML=L.map(([id,n,k],i)=>`<li class="layer${i?'':' on'}" data-id="${id}"><button class="eye" aria-label="Show or hide ${n}" aria-pressed="true">${eye}</button><svg class="thumb" viewBox="${vb(id)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${id}"/></svg><span class="nm">${n}<small>${k}</small></span></li>`).join('');
+$('#layers').addEventListener('click',e=>{const li=e.target.closest('.layer');if(!li)return;
+ const b=e.target.closest('.eye');
+ if(b){const off=li.classList.toggle('off');document.getElementById(li.dataset.id).style.visibility=off?'hidden':'';b.setAttribute('aria-pressed',String(!off));drawHist();return}
+ document.querySelectorAll('.layer').forEach(x=>x.classList.toggle('on',x===li))});
+
+/* ---- tools ---- */
+const T=[['Move','M5 12h14M12 5v14M8 8l-3 4 3 4M16 8l3 4-3 4','drag the title on the page'],['Marquee','M4 4h16v16H4z','hold shift to make a square'],['Lasso','M12 4c5 0 8 2.5 8 5.5S16 15 12 15 4 12.5 4 9.5 7 4 12 4ZM8 14c-1 3 1 5 3 6','freehand selection'],['Crop','M6 2v16h16M2 6h16v16','ratio 4:5'],['Brush','M18 3l3 3-9 9-3-3ZM9 12c-3 0-5 2-5 5 0 2-1 3-2 3 4 1 9 0 9-5','size 12 px, pencil texture'],['Eraser','M4 16l8-8 7 7-5 5H8ZM10 20h10','for my many mistakes'],['Pen','M12 2l7 9-7 11-7-11ZM12 2v9','vectorising the ink'],['Type','M4 5h16M12 5v15M8 20h8','Caveat · 44 pt'],['Zoom','M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12ZM20 20l-5.5-5.5M10 7v6M7 10h6','click the page to zoom in, alt-click to zoom out']];
+$('#tools').innerHTML=T.map(([n,d],i)=>`<button class="tool${i?'':' on'}" data-i="${i}" title="${n}" aria-label="${n}"><svg viewBox="0 0 24 24"><path d="${d}"/></svg></button>`).join('');
+let tool=0,zoom=66.67;
+$('#tools').addEventListener('click',e=>{const b=e.target.closest('.tool');if(!b)return;tool=+b.dataset.i;
+ document.querySelectorAll('.tool').forEach(x=>x.classList.toggle('on',x===b));$('#toolName').textContent=T[tool][0];$('#toolHint').textContent=T[tool][2]});
+const art=$('#art'),box=$('#artBox');
+art.addEventListener('click',e=>{if(T[tool][0]!=='Zoom')return;zoom=Math.max(33,Math.min(133,zoom*(e.altKey?.8:1.25)));
+ $('#zoom').textContent=zoom.toFixed(2)+'%';box.style.transform=`rotate(-1deg) scale(${(zoom/66.67).toFixed(3)})`});
+
+/* ---- drag title ---- */
+const gT=$('#gTitle');let drag=null;const off={x:0,y:0};
+gT.addEventListener('pointerdown',e=>{if(tool!==0||$('#app').classList.contains('lr'))return;drag={x:e.clientX,y:e.clientY,ox:off.x,oy:off.y};gT.classList.add('drag');gT.setPointerCapture(e.pointerId)});
+gT.addEventListener('pointermove',e=>{if(!drag)return;const k=400/art.getBoundingClientRect().width;
+ off.x=Math.max(-120,Math.min(120,drag.ox+(e.clientX-drag.x)*k));off.y=Math.max(-440,Math.min(0,drag.oy+(e.clientY-drag.y)*k));gT.setAttribute('transform',`translate(${off.x.toFixed(1)} ${off.y.toFixed(1)})`)});
+const end=()=>{drag=null;gT.classList.remove('drag')};gT.addEventListener('pointerup',end);gT.addEventListener('pointercancel',end);
+
+/* ---- Lightroom ---- */
+const S=[['exp','Exposure'],['con','Contrast'],['tmp','Temp'],['tint','Tint'],['sat','Saturation'],['cla','Clarity']];
+const v={};S.forEach(([k])=>v[k]=0);
+$('#sliders').innerHTML=S.map(([k,n])=>`<div class="sl"><label for="s-${k}">${n}</label><input id="s-${k}" type="range" min="-100" max="100" value="0" data-k="${k}"><output id="o-${k}">0</output></div>`).join('');
+const P={'As scanned':{},'Warm wash':{exp:8,con:10,tmp:45,tint:8,sat:25,cla:10},'Blueprint':{exp:-10,con:30,tmp:-80,tint:-20,sat:-30,cla:30},'Photocopy':{exp:15,con:80,sat:-100,cla:50},'Faded':{exp:20,con:-45,tmp:15,sat:-50,cla:-30}};
+$('#presets').innerHTML=Object.keys(P).map(n=>`<button data-p="${n}">${n}</button>`).join('');
+function drawHist(){const h=$('#hist');const W=h.clientWidth||240,H=h.clientHeight||96,n=40;
+ const hid=document.querySelectorAll('.layer.off').length;
+ const c=sh=>{let d='';for(let i=0;i<=n;i++){const x=i/n,m=.55+v.exp/260+sh,w=.17+.1*(1-v.con/120)+hid*.015;
+  const y=Math.exp(-((x-m)**2)/(2*w*w))*.75+Math.exp(-((x-.86)**2)/.004)*.4*(1-hid*.15)+.05+Math.sin(i*2.3)*.02;
+  d+=`${i?'L':'M'}${(x*W).toFixed(1)} ${(H-Math.min(1,y)*H*.9).toFixed(1)}`}return d};
+ h.innerHTML=`<g fill="none" stroke-width="1.8" stroke-linecap="round" filter="url(#rough)"><path d="${c(.07+v.tmp/600)}" stroke="#d4382c"/><path d="${c(0)}" stroke="#3f9a54"/><path d="${c(-.07-v.tmp/600)}" stroke="#2346c8"/><path d="M0 ${H-1}H${W}" stroke="currentColor" stroke-width="1"/></g>`}
+function apply(){
+ art.style.filter=`brightness(${(1+v.exp/150).toFixed(3)}) contrast(${(1+(v.con+v.cla*.4)/160).toFixed(3)}) saturate(${(1+v.sat/100).toFixed(3)}) sepia(${(Math.max(0,v.tmp)/220).toFixed(3)}) hue-rotate(${(v.tint*.35-Math.min(0,v.tmp)*.6).toFixed(1)}deg)`;
+ S.forEach(([k])=>{$('#s-'+k).value=v[k];$('#o-'+k).textContent=(v[k]>0?'+':'')+v[k]});drawHist()}
+$('#sliders').addEventListener('input',e=>{v[e.target.dataset.k]=+e.target.value;apply()});
+$('#presets').addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;S.forEach(([k])=>v[k]=P[p][k]||0);apply()});
+const ro=new ResizeObserver(drawHist);ro.observe($('#hist'));
+
+/* ---- mode switch ---- */
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{const lr=b.dataset.m==='lr';
+ $('#app').classList.toggle('lr',lr);
+ document.querySelectorAll('.mode').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',String(x===b))});
+ $('#tabName').textContent=lr?'SCAN_0412.tif · Bhaktapur, Saturday':'bhaktapur_sketch.psd @ 66.7% (Title, RGB/8)';
+ $('#histNote').textContent=lr?'scanned · 300 ppi':'RGB';drawHist()}));
+
+/* ---- photo tilt ---- */
+const pc=$('.pcard'),pol=$('.pol');
+if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+ pc.addEventListener('pointermove',e=>{const r=pc.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+  pol.style.transform=`rotateY(${(x*12).toFixed(1)}deg) rotateX(${(-y*12).toFixed(1)}deg) translateY(-6px)`});
+ pc.addEventListener('pointerleave',()=>{pol.style.transform=''})}
+
+/* ---- work ---- */
+const paper='<rect width="400" height="300" fill="#fffdf6"/>';
+const inkG=s=>`<g fill="none" stroke="#26262b" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)">${s}</g>`;
+const wash=s=>`<g filter="url(#wc)" opacity=".7">${s}</g>`;
+const hand=(x,y,t,s=30,c='#26262b')=>`<text x="${x}" y="${y}" text-anchor="middle" font-family="Caveat,cursive" font-weight="700" font-size="${s}" fill="${c}">${t}</text>`;
+const rays=(x,y,r1,r2)=>Array.from({length:12},(_,i)=>{const a=i*Math.PI/6;return `<path d="M${(x+Math.cos(a)*r1).toFixed(1)} ${(y+Math.sin(a)*r1).toFixed(1)}L${(x+Math.cos(a)*r2).toFixed(1)} ${(y+Math.sin(a)*r2).toFixed(1)}"/>`}).join('');
+let lattice='';for(let r=0;r<10;r++)for(let c=0;c<7;c++){const x=140+c*20,y=60+r*20;lattice+=`<path d="M${x} ${y-9}l9 9-9 9-9-9Z" stroke-width="1.2"/>`}
+const C={
+ cafe:paper+wash('<circle cx="200" cy="130" r="80" fill="#ffd257"/>')+inkG('<path d="M150 90h100l-12 90h-76Z M250 110c26 0 26 40 0 40 M140 190h120 M180 70c-6-12 6-16 0-28 M205 70c-6-12 6-16 0-28 M230 70c-6-12 6-16 0-28"/>')+hand(200,250,'Kirtipur Kaffe',38),
+ poster:paper+wash('<rect x="120" y="22" width="160" height="256" fill="#e86f5a"/>')+inkG('<rect x="120" y="22" width="160" height="256"/><circle cx="200" cy="115" r="34"/>'+rays(200,115,44,64))+hand(200,225,'Yenya',40)+hand(200,252,'Indra Jatra 2026',18),
+ curd:paper+wash('<path d="M120 110h160l-16 120c-2 12-14 16-64 16s-62-4-64-16Z" fill="#c46a45"/>')+inkG('<ellipse cx="200" cy="110" rx="80" ry="16"/><path d="M120 110l16 120c2 12 14 16 64 16s62-4 64-16l16-120"/><path d="M150 160h100v40H150Z"/>')+hand(200,190,'Juju Dhau',30),
+ photo:paper+wash('<rect x="40" y="40" width="320" height="220" fill="#8fb4e0"/><path d="M40 210 120 160 190 200 270 150 360 190V260H40Z" fill="#7aa96f"/>')+inkG('<path d="M40 70V40h30 M330 40h30v30 M360 230v30h-30 M70 260H40v-30"/><path d="M150 230v-60l25-20 25 20v60 M175 150v-14"/><circle cx="290" cy="90" r="18"/>')+hand(320,288,'f/8 · 1/250',18,'#d4382c'),
+ type:paper+`<g stroke="#9aa7c4" stroke-width=".8">${[90,150,210].map(y=>`<path d="M20 ${y}H380"/>`).join('')}</g>`+inkG('<path d="M60 90h280" stroke-width="5"/>')+hand(200,200,'क ख ग घ',96)+hand(320,270,'line studies',22,'#d4382c'),
+ window:paper+wash('<rect x="120" y="40" width="160" height="220" fill="#ffd257"/>')+inkG('<rect x="120" y="40" width="160" height="220"/><path d="M100 40h200l-20-18H120Z"/>'+lattice)
+};
+const W=[
+ ['Branding','Brand identity','Kirtipur Kaffe','A rooftop café identity drawn from steaming cups and Kirtipur hills, from napkin sketch to signage.','cafe'],
+ ['Posters','Poster series','Yenya Punhi','Three Indra Jatra posters built around a hand-drawn sun, printed as two-colour risograph.','poster'],
+ ['Packaging','Packaging','Juju Dhau labels','Labels for Bhaktapur\'s king curd that wrap the clay pot without hiding it.','curd'],
+ ['Photo','Photo retouch','Taumadhi at dusk','Lightroom grading and Photoshop cleanup for a travel shoot: wires removed, sky kept honest.','photo'],
+ ['Branding','Lettering','Devanagari line studies','Brush and pen studies of Devanagari letterforms, turned into a bilingual display font for signage.','type'],
+ ['Packaging','Packaging','Ankhijhyal tea tins','Tea tins whose lattice comes from the peacock window in Bhaktapur, sketched on site first.','window']
+];
+$('#grid').innerHTML=W.map(([c,k,t,d,cv])=>`<article class="page" data-c="${c}"><svg viewBox="0 0 400 300" role="img" aria-label="Sketch for ${t}">${C[cv]}</svg><div class="info"><small>${k}</small><h3>${t}</h3><p>${d}</p></div></article>`).join('');
+const cats=['All','Branding','Posters','Packaging','Photo'];
+$('#filters').innerHTML=cats.map((c,i)=>`<button class="${i?'':'on'}" aria-pressed="${!i}">${c}</button>`).join('');
+$('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const c=b.textContent;
+ document.querySelectorAll('#filters button').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',String(x===b))});
+ document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hide',c!=='All'&&p.dataset.c!==c))});
+
+/* ---- services ---- */
+const SV=[['Brand identity','Logos, lettering and brand guides. They start as pencil thumbnails and end as tidy vectors.','M12 3 3 9h18Z M5 10h14l-2 4H7Z M8 15h8l-1 6H9Z'],['Posters & editorial','Festival posters, book covers and zines, prepared for offset or risograph printing.','M5 3h14v18H5Z M8 7h8 M8 11h8 M8 15h5'],['Retouch & colour','Portrait, product and travel retouching, plus Lightroom presets made for your brand.','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M12 3v18 M12 3a9 9 0 0 1 0 18'],['Illustration','Ink and watercolour illustrations for menus, maps, murals and merch.','M4 20l4-1 11-11-3-3L5 16Z M14 6l3 3']];
+$('#svc').innerHTML=SV.map(([n,d,p])=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" style="filter:url(#rough)" aria-hidden="true"><path d="${p}"/></svg><h3>${n}</h3><p>${d}</p></div>`).join('');
+$('#stick').innerHTML=[['Ps','Photoshop'],['Lr','Lightroom'],['Ai','Illustrator'],['Id','InDesign'],['Fg','Figma'],['2B','pencil, always']].map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('');
+
+/* ---- form ---- */
+$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),m=$('#fMail').value.trim(),t=$('#fMsg').value.trim();
+ if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){$('#msg').textContent='Please add your name, a working email and a line about the project.';return}
+ $('#msg').textContent=`Thanks, ${n}! This form doesn't send messages yet, so please email ashimpo92@gmail.com.`});
+
+/* ---- draw-in doodles ---- */
+const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
+document.querySelectorAll('header,section').forEach(s=>io.observe(s));
+
+apply();
+}
+</script>
+</body>
+</html>
