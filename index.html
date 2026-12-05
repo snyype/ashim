@@ -7,6 +7,8 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Kalam:wght@300;400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Archivo+Black&family=Bebas+Neue&family=Bungee&family=Cinzel:wght@900&family=DM+Serif+Display&family=EB+Garamond:ital,wght@1,700&family=Jost:wght@800&family=Libre+Baskerville:wght@700&family=Libre+Bodoni:wght@700&family=Lobster&family=Monoton&family=Montserrat:wght@900&family=Oswald:wght@700&family=Pacifico&family=Permanent+Marker&family=Playfair+Display:ital,wght@1,900&family=Roboto+Slab:wght@800&family=Rubik+Mono+One&family=Shrikhand&family=Space+Mono:wght@700&family=Unbounded:wght@800&text=ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz%26%3F&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Amita:wght@700&family=Eczar:wght@800&family=Gotu&family=Khand:wght@600&family=Laila:wght@700&family=Modak&family=Mukta:wght@800&family=Poppins:wght@800&family=Rozha+One&family=Sarpanch:wght@900&family=Teko:wght@600&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet">
 <style>
 /* VOICE: playful, hand-made, honest — the designer's own sketchbook, flipped open for you.
    IDEA: every section is a page of a spiral sketchbook; even Photoshop and Lightroom are drawn in pencil.
@@ -17,7 +19,7 @@
  --paper:light-dark(#fdfcf7,#1d1f22);--ink:light-dark(#26262b,#ecebe4);--soft:light-dark(#66645f,#aaa9a2);
  --dot:light-dark(#d9dde4,#33373c);--blue:light-dark(#2346c8,#8fa8ff);--red:light-dark(#d4382c,#ff8378);
  --mark:light-dark(#ffe45c,#ffe45c66);--card:light-dark(#ffffff,#25282c);--rule:light-dark(#c9d8ee,#36404c);
- --tape:light-dark(#f3e6b4cc,#c9b56f88);--wob:16px 5px 14px 7px/7px 14px 5px 16px}
+ --tape:light-dark(#f3e6b4cc,#c9b56f88);--line:light-dark(#e7e4dc,#3a3e44);--wob:16px 5px 14px 7px/7px 14px 5px 16px}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper) radial-gradient(var(--dot) 1.2px,transparent 1.4px) 0 0/24px 24px;color:var(--ink);font:18px/1.6 Kalam,"Comic Sans MS",cursive;font-weight:300;overflow-x:clip}
@@ -48,7 +50,8 @@ nav a.l{text-decoration:none;color:var(--ink);padding:10px 2px}
 nav a.l:hover{background:linear-gradient(var(--mark),var(--mark)) 0 70%/100% 40% no-repeat}
 
 /* hero */
-.hero{position:relative;padding-top:clamp(56px,6vw,90px)}
+.hero{position:relative;padding-top:clamp(56px,6vw,90px);overflow:hidden}
+.hero>.wrap{position:relative;z-index:1}
 .rings{position:absolute;top:0;left:0;right:0;height:34px;background:radial-gradient(circle at 50% 60%,transparent 7px,var(--ink) 7.5px 9px,transparent 9.5px) 0 0/38px 34px repeat-x,linear-gradient(var(--card),var(--card)) 0 0/100% 12px no-repeat;opacity:.85}
 .hh{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:18px 48px;align-items:end;margin-bottom:34px}
 .hh .lede{font-size:19px}
@@ -108,11 +111,29 @@ nav a.l:hover{background:linear-gradient(var(--mark),var(--mark)) 0 70%/100% 40%
 .presets{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 .presets button{background:none;border:1.5px solid var(--ink);border-radius:14px 6px 12px 5px;padding:6px 12px;cursor:pointer;min-height:40px;font-size:16px}
 .presets button:hover{background:#ffe45c;color:#26262b}
+.hero h1{font-size:clamp(42px,5.6vw,70px);margin-top:4px}
+.cta{display:flex;flex-wrap:wrap;gap:14px 24px;align-items:center;margin-top:32px}
+.ghost{font:700 26px Caveat,cursive;color:var(--ink);text-decoration:none;padding:8px 2px}
+.ghost:hover{background:linear-gradient(var(--mark),var(--mark)) 0 75%/100% 40% no-repeat}
+.try-note{margin-top:12px;font-size:22px}
+.studio{border-top:2px dashed var(--soft);border-bottom:2px dashed var(--soft);background:color-mix(in srgb,var(--card) 55%,transparent)}
+.studio:not([hidden]){animation:flip .5s ease}
+@keyframes flip{from{opacity:0;transform:translateY(24px)}}
+.studio-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 30px;margin-bottom:30px}
+.studio-head h2:focus{outline:none}
+.closer{background:none;border:1.5px solid var(--ink);border-radius:14px 6px 12px 5px;padding:8px 16px;cursor:pointer;min-height:44px;font-size:17px}
+.closer:hover{background:#ffe45c;color:#26262b}
+.open{margin-left:auto;border:1.5px solid var(--ink);border-radius:14px 6px 12px 5px;padding:6px 14px;cursor:pointer;min-height:40px;display:flex;align-items:center;font-weight:700;background:#ffe45c;color:#26262b}
+.open:hover{transform:rotate(-1deg)}
+.open:focus-within{outline:3px dashed var(--blue);outline-offset:3px}
+.lrhint{margin:4px 0 6px;font-size:15px;color:var(--soft);line-height:1.35}
+.acts{border-top:1.5px dashed var(--soft);padding-top:12px}
+.canvas.over{outline:3px dashed var(--blue);outline-offset:-10px}
 .app.lr .layers-wrap,.app.lr .tools,.app.lr .ps-only{display:none}.app.lr .dev{display:block}
 .app.lr .ws{grid-template-columns:minmax(0,1fr) 280px}.app:not(.lr) .lr-only{display:none}
 
 /* about */
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(36px,7vw,96px);align-items:center}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:center}
 .pcard{perspective:1000px;max-width:400px;width:100%;margin:0 auto;position:relative}
 .pol{background:#fffefa;padding:16px 16px 70px;transform:rotate(-3deg);transition:transform .35s ease,box-shadow .35s;box-shadow:3px 6px 14px #0002,0 1px 0 #0001;position:relative}
 .pol::before,.pol::after{content:"";position:absolute;width:110px;height:32px;background:var(--tape);top:-12px;left:-28px;transform:rotate(-32deg);box-shadow:0 1px 2px #0001}
@@ -127,7 +148,25 @@ nav a.l:hover{background:linear-gradient(var(--mark),var(--mark)) 0 70%/100% 40%
 .pcard:hover img,.pcard:focus img{filter:none;transform:scale(1.04)}
 .pcard:hover .shot::after,.pcard:focus .shot::after{opacity:0}
 .pcard:hover .sticky,.pcard:focus .sticky{opacity:1;transform:rotate(4deg)}
-.hover-hint{font:500 22px Caveat,cursive;color:var(--soft);text-align:center;margin:20px 0 0}
+.photo-col{display:flex;flex-direction:column;align-items:center;max-width:440px;width:100%;justify-self:center}
+.typebg{position:absolute;inset:0;z-index:0;pointer-events:none;container-type:size}
+@media(min-width:901px){.typebg{-webkit-mask-image:linear-gradient(90deg,#000 0 36%,#0003 50%,#0002 100%);mask-image:linear-gradient(90deg,#000 0 36%,#0003 50%,#0002 100%)}}
+@media(max-width:900px){.typebg{-webkit-mask-image:linear-gradient(#000 0 40%,#0003 58%,#0002 100%);mask-image:linear-gradient(#000 0 40%,#0003 58%,#0002 100%)}}
+.intro{--halo:0 0 2px var(--paper),0 0 6px var(--paper),0 0 14px var(--paper),0 0 24px var(--paper)}
+.intro h1{text-shadow:var(--halo)}
+.intro .lede{color:var(--ink);font-weight:400;font-size:19px;text-shadow:var(--halo)}
+.intro .note,.intro .facts span,.intro .ghost{text-shadow:var(--halo)}
+.intro .facts span{color:var(--ink)}
+.intro mark{text-shadow:none}
+.fw{position:absolute;white-space:nowrap;line-height:1.1;color:color-mix(in srgb,var(--ink) var(--a,16%),transparent);transform:rotate(var(--r));animation:drift var(--t) ease-in-out var(--d) infinite alternate;opacity:0;filter:blur(8px);transition:opacity .5s,filter .5s}
+.typebg.on .fw{opacity:1;filter:none}
+.typebg.on .fw.sw{opacity:0;filter:blur(6px)}
+.fw.c1{color:color-mix(in srgb,var(--red) 45%,transparent)}.fw.c2{color:color-mix(in srgb,var(--blue) 42%,transparent)}
+.fw.hl{color:color-mix(in srgb,var(--ink) 45%,transparent);background:linear-gradient(color-mix(in srgb,var(--mark) 70%,transparent),color-mix(in srgb,var(--mark) 70%,transparent)) 0 72%/100% 42% no-repeat}
+@keyframes drift{to{translate:var(--dx) var(--dy)}}
+.fontname{text-align:center;margin:4px 0 0;font-size:15px;color:var(--soft)}
+.fontname b{color:var(--ink);font-weight:700}
+.hover-hint{font:500 22px Caveat,cursive;color:var(--soft);text-align:center;margin:22px 0 0}
 .facts{display:flex;flex-wrap:wrap;gap:14px 40px;margin-top:28px}
 .facts div b{display:block;font:700 44px/1 Caveat,cursive;color:var(--blue)}
 .facts div span{color:var(--soft);font-size:16px}
@@ -150,24 +189,40 @@ nav a.l:hover{background:linear-gradient(var(--mark),var(--mark)) 0 70%/100% 40%
 .page.hide{display:none}
 
 /* services */
-.ruled{background:var(--card) repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);padding:36px clamp(20px,4vw,56px) 40px clamp(56px,7vw,96px);margin-top:36px;position:relative;box-shadow:2px 4px 12px #0000001a}
-.ruled::before{content:"";position:absolute;top:0;bottom:0;left:clamp(40px,5vw,72px);width:2px;background:color-mix(in srgb,var(--red) 60%,transparent)}
-.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px 40px}
-.svc div{padding:8px 0 18px}
-.svc svg{width:54px;height:54px;color:var(--blue)}
-.svc h3{margin:6px 0 4px}
-.svc p{margin:0;color:var(--soft);font-size:16px;line-height:36px}
-.stick{display:flex;flex-wrap:wrap;gap:14px;margin-top:30px}
-.stick span{background:var(--card);border:2px solid var(--ink);border-radius:30px 10px 26px 12px;padding:6px 16px;display:flex;align-items:center;gap:10px;font-size:17px}
-.stick span:nth-child(odd){transform:rotate(-2deg)}.stick span:nth-child(even){transform:rotate(1.5deg)}
-.stick b{font:700 18px Caveat,cursive;color:var(--blue)}
+#services{background:var(--card);border-block:1px solid var(--line)}
+.svc-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:40px clamp(40px,7vw,110px)}
+.svc-intro .lede{max-width:38ch}
+.tools-line{margin:34px 0 0;padding-top:18px;border-top:1px solid var(--line);color:var(--soft);font-size:16px;line-height:1.7}
+.tools-line span{display:block;font:700 22px Caveat,cursive;color:var(--ink)}
+.svc-list{list-style:none;margin:0;padding:0;border-top:1.5px solid var(--ink)}
+.svc-row{display:grid;grid-template-columns:56px minmax(0,1fr) 28px;gap:24px;padding:30px 8px 30px 0;border-bottom:1px solid var(--line);transition:background .25s,padding .25s}
+.svc-row:hover{background:linear-gradient(90deg,color-mix(in srgb,var(--mark) 35%,transparent),transparent 70%);padding-left:12px}
+.ic{width:56px;height:56px;border-radius:50%;background:#ffe45c;color:#26262b;display:grid;place-items:center}
+.ic svg{width:26px;height:26px}
+.svc-row h3{font-size:34px}
+.svc-row p{margin:6px 0 14px;color:var(--soft);font-size:17px;max-width:54ch}
+.dl{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.dl li{font-size:14px;line-height:1.4;padding:4px 12px;border:1px solid var(--line);border-radius:999px}
+.arr{align-self:center;font:700 28px Caveat,cursive;color:var(--soft);transition:transform .25s,color .25s}
+.svc-row:hover .arr{transform:translateX(4px);color:var(--ink)}
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0}
+.steps li{position:relative;padding-top:30px}
+.steps li::before{content:"";position:absolute;top:0;left:0;width:14px;height:14px;border-radius:50%;background:#ffe45c;border:2px solid var(--ink)}
+.steps li::after{content:"";position:absolute;top:7px;left:22px;right:-20px;border-top:1.5px dashed var(--soft)}
+.steps li:last-child::after{display:none}
+.steps b{display:block;font:700 30px/1.1 Caveat,cursive}
+.steps span{display:block;margin-top:4px;color:var(--soft);font-size:16px;line-height:1.5}
+@media(min-width:901px){.svc-intro{position:sticky;top:96px;align-self:start}}
+@media(max-width:900px){.svc-grid{grid-template-columns:minmax(0,1fr)}.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.steps li:nth-child(2)::after{display:none}}
+@media(max-width:520px){.svc-row{grid-template-columns:44px minmax(0,1fr);gap:16px}.ic{width:44px;height:44px}.arr{display:none}.steps{grid-template-columns:minmax(0,1fr)}.steps li::after{display:none}}
 
 /* contact */
-.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,80px);align-items:start}
-form{display:grid;gap:18px;background:var(--card) repeating-linear-gradient(transparent 0 35px,var(--rule) 35px 36px);padding:30px clamp(18px,3vw,36px);box-shadow:2px 4px 12px #0000001a;transform:rotate(.6deg)}
-label{display:grid;gap:2px;font:700 22px Caveat,cursive}
-input,textarea{background:transparent;border:0;border-bottom:2px solid var(--ink);padding:8px 2px;font:400 18px Kalam,cursive;min-height:44px;border-radius:0}
-textarea{min-height:110px;resize:vertical}
+.cgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,280px);gap:clamp(32px,6vw,80px);align-items:center}
+.env{width:100%;max-width:280px;height:auto;color:var(--ink);justify-self:end}
+.mailrow{display:flex;flex-wrap:wrap;align-items:center;gap:12px 22px;margin-top:26px}
+.mail{font:700 clamp(30px,4.4vw,48px)/1.1 Caveat,cursive;color:var(--ink);text-decoration:none;background:linear-gradient(var(--mark),var(--mark)) 0 85%/100% 35% no-repeat;overflow-wrap:anywhere}
+.mail:hover{color:var(--blue)}
+@media(max-width:600px){.env{display:none}}
 .send{justify-self:start;background:#ffe45c;color:#26262b;border:2px solid #26262b;border-radius:22px 8px 18px 10px;padding:10px 26px;font:700 24px Caveat,cursive;cursor:pointer;min-height:48px;box-shadow:3px 4px 0 #26262b;transition:transform .15s,box-shadow .15s}
 .send:hover{transform:translate(1px,2px);box-shadow:1px 2px 0 #26262b}
 .msg{color:var(--blue);min-height:1.4em;margin:0}
@@ -176,7 +231,7 @@ footer .bye{font:700 34px Caveat,cursive;color:var(--ink)}
 
 @media(max-width:900px){.hh,.about,.cgrid{grid-template-columns:minmax(0,1fr)}.ws,.app.lr .ws{grid-template-columns:minmax(0,1fr)}.tools{flex-direction:row;flex-wrap:wrap;justify-content:center;border-right:0;border-bottom:2px solid var(--ink)}.side{border-left:0;border-top:2px solid var(--ink)}.menu{display:none}}
 @media(max-width:600px){body{font-size:17px}.ws{min-height:0}.opts span:nth-child(n+3),.status span:nth-child(n+3){display:none}.sticky{right:4px}.hh .scribble svg{display:none}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}.draw{stroke-dashoffset:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important;scroll-behavior:auto!important}.draw{stroke-dashoffset:0}}
 </style>
 </head>
 <body>
@@ -188,21 +243,44 @@ footer .bye{font:700 34px Caveat,cursive;color:var(--ink)}
 
 <nav>
  <a class="logo" href="#top"><svg width="30" height="30" viewBox="0 0 30 30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="filter:url(#rough)"><path d="M4 26 22 8l4 4L8 30H4Z M19 11l4 4"/></svg>Ashim Pokharel</a>
- <a class="l" href="#about">About</a><a class="l" href="#work">Work</a><a class="l" href="#services">Services</a><a class="l" href="#contact">Say hi</a>
+ <a class="l" href="#top">About</a><a class="l" href="#studio" id="navTry">Try the tools</a><a class="l" href="#work">Work</a><a class="l" href="#services">Services</a><a class="l" href="#contact">Say hi</a>
 </nav>
 
 <header class="band hero" id="top">
  <div class="rings" aria-hidden="true"></div>
+ <div class="typebg" id="typebg" aria-hidden="true"></div>
+ <div class="wrap about">
+  <div class="photo-col">
+   <div class="pcard" tabindex="0" aria-label="Photo of Ashim Pokharel; hover or focus for a note">
+    <div class="pol">
+     <div class="shot"><img src="ashim.jpg" alt="Ashim Pokharel in sunglasses and a black headband" width="640" height="800" style="object-position:50% 20%"></div>
+     <span class="sig">that's me — Ashim</span>
+    </div>
+    <div class="sticky"><b>Hi, I'm Ashim!</b>Graphic designer and retoucher in Kathmandu. Powered by milk tea, 2B pencils and Ctrl + Z.</div>
+   </div>
+   <p class="hover-hint">(hover the photo for colour ↑)</p>
+   <p class="fontname" aria-live="off">typeface: <b id="fname">Playfair Display</b></p>
+  </div>
+  <div class="intro">
+   <p class="note">a little about me</p>
+   <h1>Every Design I've made started as a <mark>messy page</mark> like this one.</h1>
+   <p class="lede">I'm Ashim Pokharel, a graphic designer working on brand identities, posters and photo retouching. I fill a sketchbook every couple of months: temple roofs, shop signs and the lettering on Kathmandu buses. Those pages turn into real projects, finished in Photoshop, Illustrator and Lightroom.</p>
+   <p class="lede">I like small studios and brave clients. If you can tell me who your brand is for, I'll come back with twenty thumbnails before I open a single app.</p>
+   <div class="facts"><div><b>7 yrs</b><span>designing</span></div><div><b>120+</b><span>projects shipped</span></div><div><b>38</b><span>sketchbooks filled</span></div></div>
+   <div class="cta">
+    <button class="send" id="tryTools" aria-controls="studio" aria-expanded="false">Try my tools ✎</button>
+    <a class="ghost" href="#work">or see my work ↓</a>
+   </div>
+   <p class="note try-note">Photoshop + Lightroom, right here in your browser. Bring your own photo.</p>
+  </div>
+ </div>
+</header>
+
+<section class="band studio" id="studio" hidden>
  <div class="wrap">
-  <div class="hh">
-   <div>
-    <p class="note">sketchbook no. 7 — Kathmandu</p>
-    <h1>I sketch it on paper, <mark>then</mark> I finish it in Photoshop.</h1>
-   </div>
-   <div>
-    <p class="lede">I'm Ashim Pokharel, a graphic designer working on brand identities, posters and photo retouching. Every project starts as pencil on paper.</p>
-    <div class="scribble"><svg viewBox="0 0 110 80" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path class="draw" pathLength="1" d="M8 10c30-6 70 4 80 36 3 10 2 18-2 26"/><path class="draw" pathLength="1" d="M74 62l12 12 10-15"/></svg><span class="note">open the file and try it</span></div>
-   </div>
+  <div class="studio-head">
+   <div><p class="note">the studio</p><h2 id="studioTitle" tabindex="-1">Try my tools</h2><p class="lede">Hide layers and drag the title in Photoshop, or switch to Lightroom and grade the sketch. Use <b>Open photo…</b> to edit your own picture.</p></div>
+   <button class="closer" id="closeStudio">Close the editor ✕</button>
   </div>
 
   <div class="app sk" id="app">
@@ -260,33 +338,13 @@ footer .bye{font:700 34px Caveat,cursive;color:var(--ink)}
      </div>
      <div class="dev">
       <div class="ph" style="margin:0 -14px 6px"><span>Basic</span><small>Develop</small></div>
+      <p class="lrhint" id="lrHint">Grading the sketch scan. Use <b>Open photo…</b> or drop an image on the page to edit your own.</p>
       <div id="sliders"></div>
       <div class="presets" id="presets"></div>
+      <div class="presets acts"><button id="before" title="Hold to see the original">Hold: before</button><button id="reset">Reset</button><button id="back" hidden>Back to sketch</button></div>
      </div>
     </div>
    </div>
-  </div>
- </div>
-</header>
-
-<section class="band" id="about">
- <div class="wrap about">
-  <div>
-   <div class="pcard" tabindex="0" aria-label="Photo of Ashim Pokharel; hover or focus for a note">
-    <div class="pol">
-     <div class="shot"><img src="ashim.jpg" alt="Ashim Pokharel in sunglasses and a black headband" width="640" height="800" style="object-position:50% 20%"></div>
-     <span class="sig">that's me — Ashim</span>
-    </div>
-    <div class="sticky"><b>Hi, I'm Ashim!</b>Graphic designer and retoucher in Kathmandu. Powered by milk tea, 2B pencils and Ctrl + Z.</div>
-   </div>
-   <p class="hover-hint">(hover the photo for colour ↑)</p>
-  </div>
-  <div>
-   <p class="note">a little about me</p>
-   <h2>Every logo I've made started as a messy page like this one.</h2>
-   <p class="lede">I fill a sketchbook every couple of months: temple roofs, shop signs and the lettering on Kathmandu buses. Those pages turn into brand identities, posters and packaging. Then I finish them in Photoshop, Illustrator and Lightroom.</p>
-   <p class="lede">I like small studios and brave clients. If you can tell me who your brand is for, I'll come back with twenty thumbnails before I open a single app.</p>
-   <div class="facts"><div><b>7 yrs</b><span>designing</span></div><div><b>120+</b><span>projects shipped</span></div><div><b>38</b><span>sketchbooks filled</span></div></div>
   </div>
  </div>
 </section>
@@ -303,10 +361,21 @@ footer .bye{font:700 34px Caveat,cursive;color:var(--ink)}
 
 <section class="band" id="services">
  <div class="wrap">
-  <p class="note">things I can help with</p>
-  <h2>From thumbnail sketch to final file</h2>
-  <div class="ruled"><div class="svc" id="svc"></div></div>
-  <div class="stick" id="stick"></div>
+  <div class="svc-grid">
+   <div class="svc-intro">
+    <p class="note">things I can help with</p>
+    <h2>From thumbnail sketch to final file</h2>
+    <p class="lede">Four kinds of work, each taken from pencil to print-ready file by me, with no hand-offs along the way.</p>
+    <p class="tools-line"><span>Everyday tools</span>Photoshop · Lightroom · Illustrator · InDesign · Figma · a 2B pencil</p>
+   </div>
+   <ul class="svc-list" id="svc"></ul>
+  </div>
+  <ol class="steps" aria-label="How a project runs">
+   <li><b>Sketch</b><span>Twenty thumbnails on paper, talked through together.</span></li>
+   <li><b>Refine</b><span>Two directions developed further and tested at real size.</span></li>
+   <li><b>Build</b><span>The chosen idea redrawn and finished in Adobe tools.</span></li>
+   <li><b>Deliver</b><span>Print-ready files, source files and a short usage guide.</span></li>
+  </ol>
  </div>
 </section>
 
@@ -315,16 +384,10 @@ footer .bye{font:700 34px Caveat,cursive;color:var(--ink)}
   <div>
    <p class="note">got a project?</p>
    <h2>Let's fill a fresh page together.</h2>
-   <p class="lede">Taking new brand, poster and retouching work from January 2027. Email <a href="mailto:ashimpo92@gmail.com">ashimpo92@gmail.com</a> or leave a note here.</p>
-   <svg viewBox="0 0 220 150" width="220" height="150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-top:24px;color:var(--ink);max-width:100%" aria-hidden="true"><g filter="url(#rough)"><path class="draw" pathLength="1" d="M20 40h160v100H20Z"/><path class="draw" pathLength="1" d="M20 40l80 60 80-60"/><path class="draw" pathLength="1" d="M190 30c10-8 18-6 22 2"/><path class="draw" pathLength="1" d="M196 50c8 0 14 4 16 10"/></g></svg>
+   <p class="lede">Taking new brand, poster and retouching work from January 2027. Send a few lines about your project and I'll reply within two days.</p>
+   <div class="mailrow"><a class="mail" href="mailto:ashimpo92@gmail.com">ashimpo92@gmail.com</a><button class="closer" id="copyMail">Copy email</button><span class="msg" id="msg" role="status"></span></div>
   </div>
-  <form id="form" novalidate>
-   <label>Your name<input id="fName" autocomplete="name" required></label>
-   <label>Email<input id="fMail" type="email" autocomplete="email" required></label>
-   <label>What are we making?<textarea id="fMsg" required placeholder="A logo for my momo café in Kirtipur…"></textarea></label>
-   <button class="send">Send note →</button>
-   <p class="msg" id="msg" role="status"></p>
-  </form>
+  <svg class="env" viewBox="0 0 220 150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><g filter="url(#rough)"><path class="draw" pathLength="1" d="M20 40h160v100H20Z"/><path class="draw" pathLength="1" d="M20 40l80 60 80-60"/><path class="draw" pathLength="1" d="M190 30c10-8 18-6 22 2"/><path class="draw" pathLength="1" d="M196 50c8 0 14 4 16 10"/></g></svg>
  </div>
 </section>
 <footer><span class="bye">thanks for flipping through ✎</span><span>© 2026 Ashim Pokharel · bio and projects are sample content</span><a href="#top">back to page one ↑</a></footer>
@@ -357,12 +420,16 @@ $('#gInk').innerHTML=ink;$('#gPencil').innerHTML=pen;
 /* ---- layers ---- */
 const L=[['gTitle','Title','handwritten type'],['gInk','Ink lines','0.3 fineliner'],['gPencil','Pencil sketch','construction, 2B'],['gWash','Watercolour wash','scanned, multiply'],['gPaper','Paper','cold-press texture']];
 const eye='<svg viewBox="0 0 24 24"><path d="M2 12s4-6.5 10-6.5S22 12 22 12s-4 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/><path class="x" d="M4 4l16 16"/></svg>';
-const vb=id=>id==='gTitle'?'0 430 400 70':'0 0 400 500';
-$('#layers').innerHTML=L.map(([id,n,k],i)=>`<li class="layer${i?'':' on'}" data-id="${id}"><button class="eye" aria-label="Show or hide ${n}" aria-pressed="true">${eye}</button><svg class="thumb" viewBox="${vb(id)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${id}"/></svg><span class="nm">${n}<small>${k}</small></span></li>`).join('');
+let H=500,photo=null,active='gTitle';const hidden=new Set();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const vb=id=>id==='gTitle'?`0 ${H-70} 400 70`:`0 0 400 ${H}`;
+function setVis(id,on){on?hidden.delete(id):hidden.add(id);document.getElementById(id).style.visibility=on?'':'hidden'}
+function renderLayers(){$('#layers').innerHTML=L.map(([id,n,k])=>{const off=hidden.has(id);return `<li class="layer${id===active?' on':''}${off?' off':''}" data-id="${id}"><button class="eye" aria-label="Show or hide ${esc(n)}" aria-pressed="${!off}">${eye}</button><svg class="thumb" viewBox="${vb(id)}" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><use href="#${id}"/></svg><span class="nm">${esc(n)}<small>${esc(k)}</small></span></li>`}).join('')}
+renderLayers();
 $('#layers').addEventListener('click',e=>{const li=e.target.closest('.layer');if(!li)return;
- const b=e.target.closest('.eye');
- if(b){const off=li.classList.toggle('off');document.getElementById(li.dataset.id).style.visibility=off?'hidden':'';b.setAttribute('aria-pressed',String(!off));drawHist();return}
- document.querySelectorAll('.layer').forEach(x=>x.classList.toggle('on',x===li))});
+ const id=li.dataset.id;
+ if(e.target.closest('.eye')){setVis(id,hidden.has(id));renderLayers();drawHist();return}
+ active=id;renderLayers()});
 
 /* ---- tools ---- */
 const T=[['Move','M5 12h14M12 5v14M8 8l-3 4 3 4M16 8l3 4-3 4','drag the title on the page'],['Marquee','M4 4h16v16H4z','hold shift to make a square'],['Lasso','M12 4c5 0 8 2.5 8 5.5S16 15 12 15 4 12.5 4 9.5 7 4 12 4ZM8 14c-1 3 1 5 3 6','freehand selection'],['Crop','M6 2v16h16M2 6h16v16','ratio 4:5'],['Brush','M18 3l3 3-9 9-3-3ZM9 12c-3 0-5 2-5 5 0 2-1 3-2 3 4 1 9 0 9-5','size 12 px, pencil texture'],['Eraser','M4 16l8-8 7 7-5 5H8ZM10 20h10','for my many mistakes'],['Pen','M12 2l7 9-7 11-7-11ZM12 2v9','vectorising the ink'],['Type','M4 5h16M12 5v15M8 20h8','Caveat · 44 pt'],['Zoom','M10 4a6 6 0 1 0 0 12 6 6 0 0 0 0-12ZM20 20l-5.5-5.5M10 7v6M7 10h6','click the page to zoom in, alt-click to zoom out']];
@@ -378,24 +445,66 @@ art.addEventListener('click',e=>{if(T[tool][0]!=='Zoom')return;zoom=Math.max(33,
 const gT=$('#gTitle');let drag=null;const off={x:0,y:0};
 gT.addEventListener('pointerdown',e=>{if(tool!==0||$('#app').classList.contains('lr'))return;drag={x:e.clientX,y:e.clientY,ox:off.x,oy:off.y};gT.classList.add('drag');gT.setPointerCapture(e.pointerId)});
 gT.addEventListener('pointermove',e=>{if(!drag)return;const k=400/art.getBoundingClientRect().width;
- off.x=Math.max(-120,Math.min(120,drag.ox+(e.clientX-drag.x)*k));off.y=Math.max(-440,Math.min(0,drag.oy+(e.clientY-drag.y)*k));gT.setAttribute('transform',`translate(${off.x.toFixed(1)} ${off.y.toFixed(1)})`)});
+ off.x=Math.max(-120,Math.min(120,drag.ox+(e.clientX-drag.x)*k));off.y=Math.max(-(H-60),Math.min(0,drag.oy+(e.clientY-drag.y)*k));gT.setAttribute('transform',`translate(${off.x.toFixed(1)} ${off.y.toFixed(1)})`)});
 const end=()=>{drag=null;gT.classList.remove('drag')};gT.addEventListener('pointerup',end);gT.addEventListener('pointercancel',end);
 
 /* ---- Lightroom ---- */
-const S=[['exp','Exposure'],['con','Contrast'],['tmp','Temp'],['tint','Tint'],['sat','Saturation'],['cla','Clarity']];
+const S=[['exp','Exposure'],['con','Contrast'],['tmp','Temp'],['tint','Tint'],['sat','Saturation'],['cla','Clarity'],['vig','Vignette']];
 const v={};S.forEach(([k])=>v[k]=0);
 $('#sliders').innerHTML=S.map(([k,n])=>`<div class="sl"><label for="s-${k}">${n}</label><input id="s-${k}" type="range" min="-100" max="100" value="0" data-k="${k}"><output id="o-${k}">0</output></div>`).join('');
-const P={'As scanned':{},'Warm wash':{exp:8,con:10,tmp:45,tint:8,sat:25,cla:10},'Blueprint':{exp:-10,con:30,tmp:-80,tint:-20,sat:-30,cla:30},'Photocopy':{exp:15,con:80,sat:-100,cla:50},'Faded':{exp:20,con:-45,tmp:15,sat:-50,cla:-30}};
+const P={'Original':{},'Warm wash':{exp:8,con:10,tmp:45,tint:8,sat:25,cla:10,vig:-25},'Blueprint':{exp:-10,con:30,tmp:-80,tint:-20,sat:-30,cla:30},'Photocopy':{exp:15,con:80,sat:-100,cla:50},'Faded':{exp:20,con:-45,tmp:15,sat:-50,cla:-30,vig:20},'Moody':{exp:-20,con:35,tmp:-15,sat:-20,cla:25,vig:-60}};
 $('#presets').innerHTML=Object.keys(P).map(n=>`<button data-p="${n}">${n}</button>`).join('');
-function drawHist(){const h=$('#hist');const W=h.clientWidth||240,H=h.clientHeight||96,n=40;
- const hid=document.querySelectorAll('.layer.off').length;
- const c=sh=>{let d='';for(let i=0;i<=n;i++){const x=i/n,m=.55+v.exp/260+sh,w=.17+.1*(1-v.con/120)+hid*.015;
-  const y=Math.exp(-((x-m)**2)/(2*w*w))*.75+Math.exp(-((x-.86)**2)/.004)*.4*(1-hid*.15)+.05+Math.sin(i*2.3)*.02;
-  d+=`${i?'L':'M'}${(x*W).toFixed(1)} ${(H-Math.min(1,y)*H*.9).toFixed(1)}`}return d};
- h.innerHTML=`<g fill="none" stroke-width="1.8" stroke-linecap="round" filter="url(#rough)"><path d="${c(.07+v.tmp/600)}" stroke="#d4382c"/><path d="${c(0)}" stroke="#3f9a54"/><path d="${c(-.07-v.tmp/600)}" stroke="#2346c8"/><path d="M0 ${H-1}H${W}" stroke="currentColor" stroke-width="1"/></g>`}
+/* real histogram of the uploaded photo, with the current grade applied; a sketched one for the drawing */
+const hc=document.createElement('canvas'),hx=hc.getContext('2d',{willReadFrequently:true});
+function photoBins(){const w=160,h=Math.max(1,Math.round(160*H/400));hc.width=w;hc.height=h;
+ hx.filter=filt();hx.drawImage(photo.img,0,0,w,h);hx.filter='none';
+ if(v.vig){const g=hx.createRadialGradient(w/2,h/2,0,w/2,h/2,Math.hypot(w,h)*.55);const a=Math.abs(v.vig)/100*.75,c=v.vig<0?'0,0,0':'255,255,255';g.addColorStop(.6,`rgba(${c},0)`);g.addColorStop(1,`rgba(${c},${a})`);hx.fillStyle=g;hx.fillRect(0,0,w,h)}
+ const d=hx.getImageData(0,0,w,h).data,n=48,b=[new Array(n).fill(0),new Array(n).fill(0),new Array(n).fill(0)];
+ for(let i=0;i<d.length;i+=4)for(let c=0;c<3;c++)b[c][Math.min(n-1,d[i+c]*n>>8)]++;
+ const m=Math.max(1,...b.flat().sort((p,q)=>q-p).slice(3,4));return b.map(a=>a.map(x=>Math.min(1,x/m)))}
+function drawHist(){const h=$('#hist');const W=h.clientWidth||240,Hh=h.clientHeight||96;let bins;
+ if(photo&&!hidden.has('gPhoto')){bins=photoBins()}else{const n=40,hid=hidden.size;
+  bins=[.07+v.tmp/600,0,-.07-v.tmp/600].map(sh=>Array.from({length:n+1},(_,i)=>{const x=i/n,m=.55+v.exp/260+sh,w=.17+.1*(1-v.con/120)+hid*.015;
+   return Math.min(1,Math.exp(-((x-m)**2)/(2*w*w))*.75+Math.exp(-((x-.86)**2)/.004)*.4*(1-hid*.15)+.05+Math.sin(i*2.3)*.02)}))}
+ const path=a=>a.map((y,i)=>`${i?'L':'M'}${(i/(a.length-1)*W).toFixed(1)} ${(Hh-y*Hh*.9).toFixed(1)}`).join('');
+ h.innerHTML=`<g fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" filter="url(#rough)"><path d="${path(bins[0])}" stroke="#d4382c"/><path d="${path(bins[1])}" stroke="#3f9a54"/><path d="${path(bins[2])}" stroke="#2346c8"/><path d="M0 ${Hh-1}H${W}" stroke="currentColor" stroke-width="1"/></g>`}
+const filt=()=>`brightness(${(1+v.exp/150).toFixed(3)}) contrast(${(1+(v.con+v.cla*.4)/160).toFixed(3)}) saturate(${(1+v.sat/100).toFixed(3)}) sepia(${(Math.max(0,v.tmp)/220).toFixed(3)}) hue-rotate(${(v.tint*.35-Math.min(0,v.tmp)*.6).toFixed(1)}deg)`;
+let raf=0;
 function apply(){
- art.style.filter=`brightness(${(1+v.exp/150).toFixed(3)}) contrast(${(1+(v.con+v.cla*.4)/160).toFixed(3)}) saturate(${(1+v.sat/100).toFixed(3)}) sepia(${(Math.max(0,v.tmp)/220).toFixed(3)}) hue-rotate(${(v.tint*.35-Math.min(0,v.tmp)*.6).toFixed(1)}deg)`;
- S.forEach(([k])=>{$('#s-'+k).value=v[k];$('#o-'+k).textContent=(v[k]>0?'+':'')+v[k]});drawHist()}
+ art.style.filter=filt();
+ $('#vgStop').setAttribute('stop-color',v.vig<0?'#000':'#fff');$('#vig').setAttribute('opacity',(Math.abs(v.vig)/100*.75).toFixed(2));
+ S.forEach(([k])=>{$('#s-'+k).value=v[k];$('#o-'+k).textContent=(v[k]>0?'+':'')+v[k]});
+ cancelAnimationFrame(raf);raf=requestAnimationFrame(drawHist)}
+const bf=$('#before');
+const showBefore=on=>{if(on){art.style.filter='none';$('#vig').setAttribute('opacity','0')}else apply()};
+bf.addEventListener('pointerdown',()=>showBefore(true));['pointerup','pointerleave','pointercancel','blur'].forEach(t=>bf.addEventListener(t,()=>showBefore(false)));
+bf.addEventListener('keydown',e=>{if(e.key===' '||e.key==='Enter'){e.preventDefault();showBefore(true)}});bf.addEventListener('keyup',()=>showBefore(false));
+$('#reset').addEventListener('click',()=>{S.forEach(([k])=>v[k]=0);apply()});
+
+/* ---- open your own photo ---- */
+const gPhoto=$('#gPhoto'),canvasEl=$('.canvas');
+function setSize(h){H=h;art.setAttribute('viewBox',`0 0 400 ${H}`);box.style.aspectRatio=`400/${H}`;box.style.width=`min(100%,${Math.min(420,Math.round(560*400/H))}px)`;
+ const s=Math.max(1,H/500);$('#sketch').setAttribute('transform',`translate(${((400-400*s)/2).toFixed(1)} ${((H-500*s)/2).toFixed(1)}) scale(${s.toFixed(3)})`);
+ gPhoto.setAttribute('height',H);$('#vig').setAttribute('height',H);$('#tWrap').setAttribute('transform',`translate(0 ${H-500})`);
+ off.x=0;off.y=0;gT.removeAttribute('transform')}
+function openFile(file){if(!file||!/^image\//.test(file.type))return;const url=URL.createObjectURL(file);const img=new Image();
+ img.onload=()=>{if(photo)URL.revokeObjectURL(photo.url);photo={img,url,name:file.name};
+  setSize(Math.max(200,Math.min(800,Math.round(400*img.naturalHeight/img.naturalWidth))));gPhoto.setAttribute('href',url);
+  if(!L.some(l=>l[0]==='gPhoto'))L.splice(1,0,['gPhoto','Your photo','']);L.find(l=>l[0]==='gPhoto')[2]=`${img.naturalWidth} × ${img.naturalHeight} px`;
+  setVis('gPhoto',true);['gInk','gPencil','gWash'].forEach(id=>setVis(id,false));active='gPhoto';renderLayers();
+  $('#tabName').textContent=$('#app').classList.contains('lr')?`${file.name} · Develop`:`${file.name} @ 66.7% (Your photo, RGB/8)`;
+  $('#lrHint').textContent='Editing your photo. It stays in this browser and is never uploaded.';$('#back').hidden=false;
+  document.querySelector('.status span:nth-child(2)').textContent=`${img.naturalWidth} × ${img.naturalHeight} px`;apply()};
+ img.onerror=()=>{URL.revokeObjectURL(url);$('#lrHint').textContent="That file couldn't be opened. Try a JPEG, PNG or WebP."};img.src=url}
+$('#file').addEventListener('change',e=>{openFile(e.target.files[0]);e.target.value=''});
+canvasEl.addEventListener('dragover',e=>{e.preventDefault();canvasEl.classList.add('over')});
+canvasEl.addEventListener('dragleave',()=>canvasEl.classList.remove('over'));
+canvasEl.addEventListener('drop',e=>{e.preventDefault();canvasEl.classList.remove('over');openFile(e.dataTransfer.files[0])});
+$('#back').addEventListener('click',()=>{if(photo){URL.revokeObjectURL(photo.url);photo=null}gPhoto.removeAttribute('href');
+ const i=L.findIndex(l=>l[0]==='gPhoto');if(i>-1)L.splice(i,1);hidden.clear();['gTitle','gInk','gPencil','gWash','gPaper'].forEach(id=>setVis(id,true));active='gTitle';
+ setSize(500);renderLayers();$('#back').hidden=true;$('#tabName').textContent=$('#app').classList.contains('lr')?'SCAN_0412.tif · Bhaktapur, Saturday':'bhaktapur_sketch.psd @ 66.7% (Title, RGB/8)';
+ $('#lrHint').innerHTML='Grading the sketch scan. Use <b>Open photo…</b> or drop an image on the page to edit your own.';
+ document.querySelector('.status span:nth-child(2)').textContent='A4 scan · 300 ppi';apply()});
 $('#sliders').addEventListener('input',e=>{v[e.target.dataset.k]=+e.target.value;apply()});
 $('#presets').addEventListener('click',e=>{const p=e.target.dataset.p;if(!p)return;S.forEach(([k])=>v[k]=P[p][k]||0);apply()});
 const ro=new ResizeObserver(drawHist);ro.observe($('#hist'));
@@ -404,7 +513,7 @@ const ro=new ResizeObserver(drawHist);ro.observe($('#hist'));
 document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>{const lr=b.dataset.m==='lr';
  $('#app').classList.toggle('lr',lr);
  document.querySelectorAll('.mode').forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-selected',String(x===b))});
- $('#tabName').textContent=lr?'SCAN_0412.tif · Bhaktapur, Saturday':'bhaktapur_sketch.psd @ 66.7% (Title, RGB/8)';
+ $('#tabName').textContent=photo?(lr?`${photo.name} · Develop`:`${photo.name} @ 66.7% (Your photo, RGB/8)`):(lr?'SCAN_0412.tif · Bhaktapur, Saturday':'bhaktapur_sketch.psd @ 66.7% (Title, RGB/8)');
  $('#histNote').textContent=lr?'scanned · 300 ppi':'RGB';drawHist()}));
 
 /* ---- photo tilt ---- */
@@ -445,14 +554,50 @@ $('#filters').addEventListener('click',e=>{const b=e.target.closest('button');if
  document.querySelectorAll('.page').forEach(p=>p.classList.toggle('hide',c!=='All'&&p.dataset.c!==c))});
 
 /* ---- services ---- */
-const SV=[['Brand identity','Logos, lettering and brand guides. They start as pencil thumbnails and end as tidy vectors.','M12 3 3 9h18Z M5 10h14l-2 4H7Z M8 15h8l-1 6H9Z'],['Posters & editorial','Festival posters, book covers and zines, prepared for offset or risograph printing.','M5 3h14v18H5Z M8 7h8 M8 11h8 M8 15h5'],['Retouch & colour','Portrait, product and travel retouching, plus Lightroom presets made for your brand.','M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M12 3v18 M12 3a9 9 0 0 1 0 18'],['Illustration','Ink and watercolour illustrations for menus, maps, murals and merch.','M4 20l4-1 11-11-3-3L5 16Z M14 6l3 3']];
-$('#svc').innerHTML=SV.map(([n,d,p])=>`<div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" stroke-linecap="round" style="filter:url(#rough)" aria-hidden="true"><path d="${p}"/></svg><h3>${n}</h3><p>${d}</p></div>`).join('');
-$('#stick').innerHTML=[['Ps','Photoshop'],['Lr','Lightroom'],['Ai','Illustrator'],['Id','InDesign'],['Fg','Figma'],['2B','pencil, always']].map(([a,b])=>`<span><b>${a}</b>${b}</span>`).join('');
+const SV=[
+ ['Brand identity','Logos, lettering and brand guides that start as pencil thumbnails and end as tidy, flexible vectors.',['Logo suite','Colour + type system','Brand guide'],'M12 3 3 9h18Z M5 10h14l-2 4H7Z M8 15h8l-1 6H9Z'],
+ ['Posters & editorial','Festival posters, book covers and zines, prepared properly for offset or risograph printing.',['Posters','Book covers','Print-ready PDFs'],'M5 3h14v18H5Z M8 7h8 M8 11h8 M8 15h5'],
+ ['Retouch & colour','Portrait, product and travel retouching, plus Lightroom presets built around your brand.',['Retouching','Colour grading','Custom presets'],'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Z M12 3v18 M12 3a9 9 0 0 1 0 18'],
+ ['Illustration','Ink and watercolour illustration for menus, maps, murals and merchandise.',['Menus + maps','Murals','Merch artwork'],'M4 20l4-1 11-11-3-3L5 16Z M14 6l3 3']];
+$('#svc').innerHTML=SV.map(([n,d,l,p])=>`<li class="svc-row"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${p}"/></svg></span><div><h3>${n}</h3><p>${d}</p><ul class="dl">${l.map(x=>`<li>${x}</li>`).join('')}</ul></div><span class="arr" aria-hidden="true">→</span></li>`).join('');
 
-/* ---- form ---- */
-$('#form').addEventListener('submit',e=>{e.preventDefault();const n=$('#fName').value.trim(),m=$('#fMail').value.trim(),t=$('#fMsg').value.trim();
- if(!n||!/^\S+@\S+\.\S+$/.test(m)||!t){$('#msg').textContent='Please add your name, a working email and a line about the project.';return}
- $('#msg').textContent=`Thanks, ${n}! This form doesn't send messages yet, so please email ashimpo92@gmail.com.`});
+/* ---- copy email ---- */
+$('#copyMail').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('ashimpo92@gmail.com');$('#msg').textContent='Copied!'}catch(err){$('#msg').textContent='Copy blocked — select the address above.'}});
+
+/* ---- cycling typefaces behind the photo ---- */
+const FD=[['Yatra One','normal',400],['Rozha One','normal',400],['Tiro Devanagari Hindi','normal',400],['Eczar','normal',800],['Teko','normal',600],['Khand','normal',600],['Sarpanch','normal',900],['Amita','normal',700],['Laila','normal',700],['Modak','normal',400],['Gotu','normal',400],['Mukta','normal',800],['Poppins','normal',800],['Kalam','normal',700]];
+const FL=[['Playfair Display','italic',900],['Bebas Neue','normal',400],['EB Garamond','italic',700],['Libre Bodoni','normal',700],['Libre Baskerville','normal',700],['Jost','normal',800],['Montserrat','normal',900],['Oswald','normal',700],['Roboto Slab','normal',800],['DM Serif Display','normal',400],['Abril Fatface','normal',400],['Pacifico','normal',400],['Lobster','normal',400],['Permanent Marker','normal',400],['Monoton','normal',400],['Bungee','normal',400],['Cinzel','normal',900],['Space Mono','normal',700],['Archivo Black','normal',400],['Unbounded','normal',800],['Shrikhand','normal',400],['Rubik Mono One','normal',400],['Caveat','normal',700]];
+const FA=FL.concat(FD);
+const WL=['Ashim','Aa','Type','Kern','Bold','Sketch','Ps','Lr','Ink','&','Logo','Brand','Hue','Grid','Serif','Pixel','Draw','?'];
+const WD=['नमस्ते','अक्षर','डिजाइन','रङ','नेपाल','कला','काठमाडौं','क','ख','अ','आशिम','लिपि','सिर्जना','मसी','ग','ॐ'];
+const R=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
+const fname=$('#fname'),still=matchMedia('(prefers-reduced-motion:reduce)').matches,cloud=$('#typebg');
+function dress(el,swapWord){const dev=el.dataset.s==='d';
+ if(swapWord)el.textContent=pick(dev?WD:WL);
+ const [f,st,w]=pick(dev?FD:FA);el.style.fontFamily=`"${f}",${dev?'"Kalam",':''}serif`;el.style.fontStyle=st;el.style.fontWeight=w;
+ const len=Math.max(1,[...el.textContent].length*(dev?.75:1)),px=Math.min(140,480/len)*R(.45,1);el.style.fontSize=`min(${px.toFixed(0)}px,${(px/14).toFixed(1)}cqw)`;
+ fname.textContent=f}
+const COLS=8,ROWS=6,N=COLS*ROWS;
+for(let i=0;i<N;i++){const el=document.createElement('span');el.className='fw';el.dataset.s=Math.random()<.4?'d':'l';
+ const c=i%COLS,r=Math.floor(i/COLS),vert=Math.random()<.22,left=(c+R(0,.8))/COLS*100-4;
+ el.style.cssText=`left:${left.toFixed(1)}%;top:${((r+R(0,.8))/ROWS*100-4).toFixed(1)}%;--r:${(vert?pick([-90,90])+R(-6,6):R(-22,22)).toFixed(1)}deg;--a:${R(8,22).toFixed(0)}%;--dx:${R(-16,16).toFixed(0)}px;--dy:${R(-20,20).toFixed(0)}px;--t:${R(5,11).toFixed(1)}s;--d:-${R(0,10).toFixed(1)}s;transition-delay:${Math.max(0,left*16).toFixed(0)}ms`;
+ if(i%11===3)el.classList.add('c1');else if(i%11===8)el.classList.add('c2');else if(i%17===5)el.classList.add('hl');
+ dress(el,true);cloud.appendChild(el)}
+requestAnimationFrame(()=>requestAnimationFrame(()=>{cloud.classList.add('on');setTimeout(()=>{for(const el of cloud.children)el.style.transitionDelay=''},2400)}));
+const fws=cloud.children;
+setInterval(()=>{if(document.hidden)return;const el=fws[Math.floor(Math.random()*fws.length)];const sw=Math.random()<.3;
+ if(still){dress(el,sw);return}
+ el.classList.add('sw');setTimeout(()=>{dress(el,sw);el.classList.remove('sw')},380)},still?1800:260);
+
+/* ---- show / hide the editor ---- */
+const studio=$('#studio'),tryB=$('#tryTools');
+function openStudio(){const was=studio.hidden;studio.hidden=false;tryB.setAttribute('aria-expanded','true');tryB.textContent='Open the editor ↓';
+ drawHist();studio.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+ if(was)setTimeout(()=>$('#studioTitle').focus({preventScroll:true}),400)}
+tryB.addEventListener('click',openStudio);
+$('#navTry').addEventListener('click',e=>{e.preventDefault();openStudio()});
+$('#closeStudio').addEventListener('click',()=>{studio.hidden=true;tryB.setAttribute('aria-expanded','false');tryB.textContent='Try my tools ✎';tryB.scrollIntoView({block:'center'});tryB.focus({preventScroll:true})});
+if(location.hash==='#studio')openStudio();
 
 /* ---- draw-in doodles ---- */
 const io=new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{threshold:.15});
